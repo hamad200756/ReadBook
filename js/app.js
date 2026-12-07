@@ -137,9 +137,7 @@ function homeView(data) {
   const sortL = { opened: 'الأحدث فتحًا', added: 'الأحدث إضافة', title: 'العنوان' }[settings.sort];
   if (!data.books.length) return `<div class="brand"><div class="brand-mark">${icon('logo')}</div><div><h1>مكتبتك الرقمية</h1><p>قارئ الكتب والـPDF الذي يحترم كتبك</p></div></div>
     <div class="empty"><h3>مكتبتك تنتظر أول كتاب</h3><p class="muted">أضف ملف PDF أو EPUB من جهازك، أو اسحبه إلى هنا. ويمكنك تصوير أوراق بالماسح.</p>
-    <div class="row" style="justify-content:center"><button class="btn primary" id="add2">${icon('plus')} أضف كتابًا</button><button class="btn" id="scan2">${icon('camera')} الماسح</button><button class="btn ghost" id="demo">جرّب بكتاب نموذجي</button></div></div>
-    <div class="section-t"><h3>${arNum(23)} ميزة من داخل التطبيق</h3><span class="muted small">بلا إعلانات · بلا اشتراكات · بلا علامات مائية</span></div>
-    <div class="feat-list">${FEATURES.map(([t, d], i) => `<div class="feat"><span class="n">${arNum(i + 1)}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`;
+    <div class="row" style="justify-content:center"><button class="btn primary" id="add2">${icon('plus')} أضف كتابًا</button><button class="btn" id="scan2">${icon('camera')} الماسح</button><button class="btn ghost" id="demo">جرّب بكتاب نموذجي</button></div></div>`;
   return `${last ? `<button class="cont" data-open="${last.id}"><span class="cv" style="${last.cover ? `background-image:url('${last.cover}')` : 'background:#5a1f2e'}"></span>
       <span style="flex:1"><small>تابع من حيث توقفت</small><h3>${esc(last.title)}</h3>
       <small>${last.type === 'epub' ? 'فصل' : 'صفحة'} ${arNum(last.page)} من ${arNum(last.pages)} · <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">${last.type.toUpperCase()}</span> ${arNum(pct(last))}٪ مكتمل</small>
