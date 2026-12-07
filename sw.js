@@ -1,5 +1,5 @@
 // يعمل التطبيق دون اتصال: تخزين الواجهة والمكتبات
-const C = 'qimatr-v1';
+const C = 'qimatr-v2';
 const FILES = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icon.svg',
   'js/app.js', 'js/util.js', 'js/doc.js', 'js/reader.js', 'js/quote.js', 'js/vocab.js', 'js/scanner.js', 'js/ocr.js', 'js/parallel.js', 'js/demo.js',
   'css/fonts.css', 'js/native.js', 'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs', 'vendor/jszip.min.js'];

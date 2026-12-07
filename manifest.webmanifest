@@ -1,6 +1,6 @@
 {
-  "name": "s.read_pdf — قارئ الكتب والـPDF",
-  "short_name": "s.read_pdf",
+  "name": "مكتبتك الرقمية — قارئ الكتب والـPDF",
+  "short_name": "مكتبتك الرقمية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",

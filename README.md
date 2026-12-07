@@ -1,4 +1,4 @@
-# s.read_pdf
+# مكتبتك الرقمية
 
 **تحميل التطبيق:** من صفحة [Releases](../../releases/latest) حمّل ملف `s.read_pdf.apk` وافتحه على جوالك.
 

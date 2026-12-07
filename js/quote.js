@@ -44,7 +44,7 @@ export async function openQuote({ text, book, page }) {
   s.el.querySelector('#qcustom').oninput = (e) => { Q.color = e.target.value; save(); draw(); };
   s.el.querySelector('#qtog').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; Q[b.dataset.k] = !Q[b.dataset.k]; b.classList.toggle('on'); save(); draw(); };
   s.el.querySelector('#qt').oninput = draw;
-  const fname = () => `اقتباس-${(book?.title || 's.read_pdf').slice(0, 30)}.png`;
+  const fname = () => `اقتباس-${(book?.title || 'مكتبتك الرقمية').slice(0, 30)}.png`;
   const blob = () => new Promise((r) => c.toBlob(r, 'image/png'));
   const plain = () => { const t = s.el.querySelector('#qt').value.trim(); return `«${t}»\n— ${book?.title || ''}${book?.author ? '، ' + book.author : ''}${page ? `، ص ${page}` : ''}`; };
   s.el.querySelector('.qacts').onclick = async (e) => {
@@ -135,5 +135,5 @@ export function drawCard(c, { text, book, page, coverImg }) {
   if (Q.showTitle && book?.title) { x.fillStyle = ink; x.font = `600 38px "Readex Pro"`; x.fillText(book.title, cx, fy); fy += 50; }
   const meta = [Q.showAuthor && book?.author ? book.author : '', Q.showPage && page ? `صفحة ${arNum(page)}` : ''].filter(Boolean).join(' · ');
   if (meta) { x.fillStyle = sub; x.font = `400 30px "Readex Pro"`; x.fillText(meta, cx, fy); fy += 46; }
-  if (Q.showBrand) { x.fillStyle = sub; x.font = `500 30px "Readex Pro"`; x.fillText('s.read_pdf', cx, Math.min(H - 60, fy + 10)); }
+  if (Q.showBrand) { x.fillStyle = sub; x.font = `500 30px "Readex Pro"`; x.fillText('مكتبتك الرقمية', cx, Math.min(H - 60, fy + 10)); }
 }

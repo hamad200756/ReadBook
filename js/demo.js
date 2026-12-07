@@ -1,6 +1,6 @@
-// كتاب نموذجي بصيغة EPUB يُنشأ على الجهاز: دليل s.read_pdf
+// كتاب نموذجي بصيغة EPUB يُنشأ على الجهاز: دليل مكتبتك الرقمية
 const CH = [
-  ['مقدمة: ما s.read_pdf؟', `<p><bdi>s.read_pdf</bdi> مكتبة صغيرة تحملها في جيبك، تقرأ فيها كتب PDF وEPUB، وتحفظ كتبك كما هي، ولا تزاحمك فيها الإعلانات ولا تطلب منك اشتراكًا.</p>
+  ['مقدمة: ما مكتبتك الرقمية؟', `<p><bdi>مكتبتك الرقمية</bdi> مكتبة صغيرة تحملها في جيبك، تقرأ فيها كتب PDF وEPUB، وتحفظ كتبك كما هي، ولا تزاحمك فيها الإعلانات ولا تطلب منك اشتراكًا.</p>
 <p>هذا الكتاب نموذج صغير صُنع داخل التطبيق لتجرّب عليه. اقلب صفحاته، وابحث فيه، وظلّل جملة تعجبك، واسمعه بصوت جهازك.</p>
 <blockquote><p>الكتاب الجيد صديق لا يخون، وجليس لا يملّ، ومعلّم يعطيك ولا يأخذ منك.</p></blockquote>
 <p>جرّب الآن: المس وسط الشاشة لتظهر الأدوات، ثم المس زر البحث واكتب كلمة «الكتاب» لترى كيف تُلوَّن النتائج.</p>`],
@@ -13,9 +13,9 @@ const CH = [
 <p>وفي ملفات PDF تكتب وترسم وتضع ملصقاتك وتوقيعك في طبقة خاصة فوق الملف، فيبقى الأصل كما هو.</p>
 <p>وكل ما تكتبه يجتمع في «الدفتر»: تظليلك وملاحظاتك واقتباساتك ومفرداتك، مرتبة باسم الكتاب ورقم الصفحة.</p>`],
   ['الماسح والكتب المصوّرة', `<p>صوّر ورقة بالكاميرا، فيجد التطبيق حدودها ويقصّها ويعدّل زواياها، ثم يجمع الصفحات في ملف PDF واحد. صوّر أوراق الجامعة وأرسلها ملفًا واحدًا.</p>
-<p>الكتاب الممسوح صور لا يُنسخ منها شيء. لكن s.read_pdf يقرأ الصور ويحوّلها إلى نص تبحث فيه وتسمعه. والتعرف على العربية ما زال تجريبيًا، فراجع النص قبل أن تعتمد عليه.</p>`],
+<p>الكتاب الممسوح صور لا يُنسخ منها شيء. لكن مكتبتك الرقمية يقرأ الصور ويحوّلها إلى نص تبحث فيه وتسمعه. والتعرف على العربية ما زال تجريبيًا، فراجع النص قبل أن تعتمد عليه.</p>`],
   ['خصوصيتك', `<p>كتبك تبقى على جهازك. لا حساب، ولا خادم، ولا تتبّع. وتصدّر نسخة احتياطية من ملاحظاتك وتأشيرك ورفوفك في ملف واحد متى شئت.</p>
-<p>ويُثبَّت s.read_pdf على الشاشة الرئيسية كأي تطبيق، ويعمل دون اتصال بالإنترنت.</p>
+<p>ويُثبَّت مكتبتك الرقمية على الشاشة الرئيسية كأي تطبيق، ويعمل دون اتصال بالإنترنت.</p>
 <p>مجاني تمامًا. بلا إعلانات، بلا اشتراكات، بلا علامات مائية. قراءة ممتعة.</p>`],
 ];
 export async function makeDemoEpub() {
@@ -26,6 +26,6 @@ export async function makeDemoEpub() {
   const x = (t, b) => `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="ar" dir="rtl"><head><title>${t}</title></head><body>${b}</body></html>`;
   CH.forEach(([t, b], i) => z.file(`OEBPS/ch${i + 1}.xhtml`, x(t, `<h1>${t}</h1>${b}`)));
   z.file('OEBPS/nav.xhtml', x('الفهرس', `<nav epub:type="toc"><h1>الفهرس</h1><ol>${CH.map(([t], i) => `<li><a href="ch${i + 1}.xhtml">${t}</a></li>`).join('')}</ol></nav>`));
-  z.file('OEBPS/content.opf', `<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">qimatr-guide</dc:identifier><dc:title>دليل s.read_pdf</dc:title><dc:creator>s.read_pdf</dc:creator><dc:language>ar</dc:language></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>${CH.map((_, i) => `<item id="c${i + 1}" href="ch${i + 1}.xhtml" media-type="application/xhtml+xml"/>`).join('')}</manifest><spine page-progression-direction="rtl">${CH.map((_, i) => `<itemref idref="c${i + 1}"/>`).join('')}</spine></package>`);
+  z.file('OEBPS/content.opf', `<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">qimatr-guide</dc:identifier><dc:title>دليل مكتبتك الرقمية</dc:title><dc:creator>مكتبتك الرقمية</dc:creator><dc:language>ar</dc:language></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>${CH.map((_, i) => `<item id="c${i + 1}" href="ch${i + 1}.xhtml" media-type="application/xhtml+xml"/>`).join('')}</manifest><spine page-progression-direction="rtl">${CH.map((_, i) => `<itemref idref="c${i + 1}"/>`).join('')}</spine></package>`);
   return z.generateAsync({ type: 'blob', mimeType: 'application/epub+zip' });
 }

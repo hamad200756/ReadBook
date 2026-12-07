@@ -135,7 +135,7 @@ function homeView(data) {
   const last = data.books.filter((b) => b.openedAt).sort((a, b) => b.openedAt - a.openedAt)[0];
   const bs = filtered(data);
   const sortL = { opened: 'الأحدث فتحًا', added: 'الأحدث إضافة', title: 'العنوان' }[settings.sort];
-  if (!data.books.length) return `<div class="brand"><div class="brand-mark">${icon('logo')}</div><div><h1 dir="ltr">s.read_pdf</h1><p>قارئ الكتب والـPDF الذي يحترم كتبك</p></div></div>
+  if (!data.books.length) return `<div class="brand"><div class="brand-mark">${icon('logo')}</div><div><h1>مكتبتك الرقمية</h1><p>قارئ الكتب والـPDF الذي يحترم كتبك</p></div></div>
     <div class="empty"><h3>مكتبتك تنتظر أول كتاب</h3><p class="muted">أضف ملف PDF أو EPUB من جهازك، أو اسحبه إلى هنا. ويمكنك تصوير أوراق بالماسح.</p>
     <div class="row" style="justify-content:center"><button class="btn primary" id="add2">${icon('plus')} أضف كتابًا</button><button class="btn" id="scan2">${icon('camera')} الماسح</button><button class="btn ghost" id="demo">جرّب بكتاب نموذجي</button></div></div>
     <div class="section-t"><h3>${arNum(23)} ميزة من داخل التطبيق</h3><span class="muted small">بلا إعلانات · بلا اشتراكات · بلا علامات مائية</span></div>
@@ -323,12 +323,12 @@ export async function openGlobalSearch(q0 = '') {
 
 /* ------------ القائمة والمساعدة ------------ */
 function openHelp() {
-  sheet({ title: `${arNum(23)} ميزة في s.read_pdf`, full: true, body: `<p class="muted">مجاني تمامًا · بلا إعلانات · بلا اشتراكات · بلا علامات مائية</p><div class="feat-list">${FEATURES.map(([t, d], i) => `<div class="feat"><span class="n">${arNum(i + 1)}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
+  sheet({ title: `${arNum(23)} ميزة في مكتبتك الرقمية`, full: true, body: `<p class="muted">مجاني تمامًا · بلا إعلانات · بلا اشتراكات · بلا علامات مائية</p><div class="feat-list">${FEATURES.map(([t, d], i) => `<div class="feat"><span class="n">${arNum(i + 1)}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
   <div class="card"><b>اختصارات لوحة المفاتيح في القارئ</b><p class="small muted">الأسهم و PageUp/PageDown والمسافة للتقليب · Ctrl+F للبحث · B للعلامة · Esc للخروج · + و − للتكبير</p></div>` });
 }
 function openMenu() {
   const s = sheet({
-    title: 's.read_pdf',
+    title: 'مكتبتك الرقمية',
     body: `<div class="sec-t">العرض</div>
       <div class="set"><span>ليلي تلقائي من السابعة مساءً</span>${seg('autoNight', [['1', 'نعم'], ['0', 'لا']], settings.autoNight ? '1' : '0')}</div>
       <div class="set"><span>إخفاء الأدوات تلقائيًا</span>${seg('autoHide', [['1', 'نعم'], ['0', 'لا']], settings.autoHide ? '1' : '0')}</div>
@@ -337,8 +337,8 @@ function openMenu() {
       <button class="btn" id="bkf">${icon('download')} نسخة كاملة مع ملفات الكتب</button>
       <button class="btn" id="rs">${icon('upload')} استعادة نسخة</button>
       <button class="btn" id="inst">${icon('wifi')} ثبّت التطبيق ليعمل دون إنترنت</button></div>
-      <div class="sec-t">عن s.read_pdf</div>
-      <p class="small muted">s.read_pdf: قارئ الكتب والـPDF. كل كتبك وملاحظاتك محفوظة على هذا الجهاز وحده، ولا يُرسل شيء إلى أي خادم.</p>`,
+      <div class="sec-t">عن مكتبتك الرقمية</div>
+      <p class="small muted">مكتبتك الرقمية: قارئ الكتب والـPDF. كل كتبك وملاحظاتك محفوظة على هذا الجهاز وحده، ولا يُرسل شيء إلى أي خادم.</p>`,
   });
   bindSeg(s.el, (k, v) => { settings[k] = v === '1'; });
   s.el.querySelector('#bk').onclick = () => backup(false);
@@ -355,14 +355,14 @@ async function backup(withFiles) {
   const out = { app: 'qimatr', v: 1, at: Date.now() };
   for (const s of ['books', 'annots', 'notes', 'vocab', 'shelves', 'texts', 'stats']) out[s] = await db.all(s);
   if (withFiles) { out.files = []; for (const f of await db.all('files')) out.files.push({ id: f.id, data: await blobToDataURL(f.blob) }); }
-  download(new Blob([JSON.stringify(out)], { type: 'application/json' }), `s.read_pdf-backup-${today()}.json`);
+  download(new Blob([JSON.stringify(out)], { type: 'application/json' }), `مكتبتك-الرقمية-نسخة-${today()}.json`);
 }
 function restore() {
   const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
   i.onchange = async () => {
     try {
       const d = JSON.parse(await i.files[0].text());
-      if (d.app !== 'qimatr') throw new Error('ليس ملف نسخة من s.read_pdf');
+      if (d.app !== 'qimatr') throw new Error('ليس ملف نسخة من مكتبتك الرقمية');
       for (const s of ['books', 'annots', 'notes', 'vocab', 'shelves', 'texts', 'stats']) for (const r of d[s] || []) await db.put(s, r);
       for (const f of d.files || []) await db.put('files', { id: f.id, blob: await (await fetch(f.data)).blob() });
       toast('استُعيدت النسخة'); render();
@@ -375,7 +375,7 @@ function restore() {
 async function makeDemo() {
   const { makeDemoEpub } = await import('./demo.js');
   const blob = await makeDemoEpub();
-  const b = await addBook(blob, 'epub', 'دليل s.read_pdf');
+  const b = await addBook(blob, 'epub', 'دليل مكتبتك الرقمية');
   if (b) openBook(b.id);
 }
 

@@ -23,7 +23,7 @@ button{cursor:pointer}
 mark{background:var(--acc-soft);color:inherit;border-radius:3px;box-shadow:inset 0 -2px 0 var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .boot{display:grid;place-items:center;height:100vh;align-content:center;gap:4px}
-.boot-logo{font:700 48px/1 var(--ui);color:var(--pri);letter-spacing:-.5px}
+.boot-logo{font:700 48px/1 var(--ui);color:var(--pri);letter-spacing:0}
 
 /* أزرار عامة */
 .ib{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:inherit}
@@ -76,7 +76,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri)}
 .brand{display:flex;align-items:center;gap:10px;margin:18px 4px 10px}
 .brand-mark{width:44px;height:44px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center;position:relative}
 .brand-mark::after{content:"";position:absolute;top:8px;left:12px;width:7px;height:11px;background:var(--acc);border-radius:2px;transform:rotate(-20deg)}
-.brand h1{font:700 30px/1.1 var(--ui);letter-spacing:-.3px;margin:0;color:var(--ink)}
+.brand h1{font:700 30px/1.1 var(--ui);letter-spacing:0;margin:0;color:var(--ink)}
 .brand p{margin:0;font-size:13px;color:var(--muted)}
 .cont{margin:14px 0;display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#2e2a85,#1d1a55);color:#fff;border-radius:22px;padding:16px;box-shadow:var(--shadow);cursor:pointer;border:0;width:100%;text-align:start}
 .cont .cv{width:78px;aspect-ratio:3/4;border-radius:8px;background:#fff center/cover;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.3)}

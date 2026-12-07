@@ -32,7 +32,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: s.read_pdf v1.0.${{ github.run_number }}
+          name: مكتبتك الرقمية v1.0.${{ github.run_number }}
           body: |
             حمّل ملف **s.read_pdf.apk** وافتحه على جوال أندرويد (6 فما فوق) للتثبيت.
           files: s.read_pdf.apk
