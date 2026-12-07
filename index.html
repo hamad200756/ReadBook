@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2775">
+<meta name="description" content="s.read_pdf — قارئ الكتب والـPDF الذي يحترم كتبك. بلا إعلانات، بلا اشتراكات.">
+<title>s.read_pdf</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <div class="boot"><div class="boot-logo" dir="ltr">s.read_pdf</div><p>يجهّز مكتبتك…</p></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink1"><feMorphology operator="erode" radius="0.5"/></filter>
+  <filter id="ink2"><feMorphology operator="erode" radius="1"/></filter>
+  <filter id="ink3"><feMorphology operator="erode" radius="1.5"/></filter>
+</svg>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

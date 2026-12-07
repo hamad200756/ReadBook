@@ -1,0 +1,17 @@
+{
+  "name": "s.read_pdf — قارئ الكتب والـPDF",
+  "short_name": "s.read_pdf",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#2b2775",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/pdf": [".pdf"], "application/epub+zip": [".epub"] } }
+  ]
+}

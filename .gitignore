@@ -1,0 +1,7 @@
+# مفتاح التوقيع سري: لا يُرفع أبدًا
+*.keystore
+*.jks
+android/build/
+*.apk
+node_modules/
+*.idsig
