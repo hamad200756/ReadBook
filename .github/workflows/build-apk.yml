@@ -26,7 +26,10 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > android/sread.keystore; fi
 
       - name: Build
-        run: android/build.sh
+        run: |
+          android/build.sh
+          # GitHub يحذف الحروف العربية من أسماء ملفات التحميل
+          cp مكتبتك-الرقمية.apk maktabatuk-alraqamiya.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
@@ -34,5 +37,5 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: مكتبتك الرقمية v1.0.${{ github.run_number }}
           body: |
-            حمّل ملف **مكتبتك-الرقمية.apk** وافتحه على جوال أندرويد (6 فما فوق) للتثبيت.
-          files: مكتبتك-الرقمية.apk
+            حمّل ملف **maktabatuk-alraqamiya.apk** (مكتبتك الرقمية) وافتحه على جوال أندرويد (6 فما فوق) للتثبيت.
+          files: maktabatuk-alraqamiya.apk
