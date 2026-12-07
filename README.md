@@ -1,5 +1,7 @@
 # s.read_pdf
 
+**تحميل التطبيق:** من صفحة [Releases](../../releases/latest) حمّل ملف `s.read_pdf.apk` وافتحه على جوالك.
+
 قارئ كتب PDF وEPUB بالعربية: بلا إعلانات، بلا اشتراكات، ويعمل بلا إنترنت. كل الكتب والملاحظات تبقى على الجهاز.
 
 ## المزايا
@@ -30,3 +32,10 @@ android/build.sh
 - [JSZip](https://github.com/Stuk/jszip) (MIT)
 - [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0)
 - خطوط Readex Pro وAmiri وReem Kufi وLalezar (SIL OFL)
+
+## البناء التلقائي على GitHub
+عند كل رفع إلى `main` يبني GitHub Actions ملف APK وينشره في Releases.
+ليكون التوقيع ثابتًا بين التحديثات، أضف مفتاحك سرًّا باسم `KEYSTORE_B64` (Settings → Secrets and variables → Actions):
+```
+base64 -w0 android/sread.keystore
+```

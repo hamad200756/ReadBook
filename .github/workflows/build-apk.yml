@@ -1,0 +1,38 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Android build tools (Ubuntu packages)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y android-sdk-platform-23 aapt apksigner zipalign dalvik-exchange
+
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > android/sread.keystore; fi
+
+      - name: Build
+        run: android/build.sh
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: s.read_pdf v1.0.${{ github.run_number }}
+          body: |
+            حمّل ملف **s.read_pdf.apk** وافتحه على جوال أندرويد (6 فما فوق) للتثبيت.
+          files: s.read_pdf.apk
