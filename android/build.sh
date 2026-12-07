@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# يبني ملف APK لتطبيق s.read_pdf باستخدام أدوات أندرويد من حزم أوبونتو
+# يبني ملف APK لتطبيق مكتبتك الرقمية باستخدام أدوات أندرويد من حزم أوبونتو
 # المتطلبات: apt install android-sdk-platform-23 aapt apksigner zipalign dalvik-exchange
 set -euo pipefail
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
@@ -25,5 +25,6 @@ zipalign -f -p 4 $OUT/app.unsigned.apk $OUT/app.aligned.apk
 [ -f sread.keystore ] || keytool -genkeypair -keystore sread.keystore -storepass sreadpdf -keypass sreadpdf \
   -alias sread -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=s.read_pdf" >/dev/null 2>&1
 apksigner sign --ks sread.keystore --ks-pass pass:sreadpdf --key-pass pass:sreadpdf --ks-key-alias sread \
-  --min-sdk-version 23 --out ../s.read_pdf.apk $OUT/app.aligned.apk
-apksigner verify ../s.read_pdf.apk && ls -la ../s.read_pdf.apk
+  --min-sdk-version 23 --out $OUT/app.signed.apk $OUT/app.aligned.apk
+apksigner verify $OUT/app.signed.apk
+mv $OUT/app.signed.apk "../مكتبتك-الرقمية.apk" && ls -la "../مكتبتك-الرقمية.apk"

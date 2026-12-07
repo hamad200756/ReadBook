@@ -1,6 +1,6 @@
 # مكتبتك الرقمية
 
-**تحميل التطبيق:** من صفحة [Releases](../../releases/latest) حمّل ملف `s.read_pdf.apk` وافتحه على جوالك.
+**تحميل التطبيق:** من صفحة [Releases](../../releases/latest) حمّل ملف `مكتبتك-الرقمية.apk` وافتحه على جوالك.
 
 قارئ كتب PDF وEPUB بالعربية: بلا إعلانات، بلا اشتراكات، ويعمل بلا إنترنت. كل الكتب والملاحظات تبقى على الجهاز.
 
@@ -25,7 +25,7 @@ python3 -m http.server
 sudo apt install android-sdk-platform-23 aapt apksigner zipalign dalvik-exchange
 android/build.sh
 ```
-ينتج `s.read_pdf.apk`. عند أول بناء يُنشأ مفتاح توقيع `android/sread.keystore`؛ احتفظ به خارج المستودع، فكل تحديث يجب أن يوقَّع به.
+ينتج `مكتبتك-الرقمية.apk`. عند أول بناء يُنشأ مفتاح توقيع `android/sread.keystore`؛ احتفظ به خارج المستودع، فكل تحديث يجب أن يوقَّع به.
 
 ## المكتبات
 - [pdf.js](https://github.com/mozilla/pdf.js) (Apache-2.0)
